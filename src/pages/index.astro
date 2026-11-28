@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
 import AchievementsSection from '../components/AchievementsSection.astro';
 import PublicationsSection from '../components/PublicationsSection.astro';
 import { profile } from '../data/profile';
-import { toc } from '../lib/content';
+import { toc, sortedWork, sortedResearch } from '../lib/content';
 ---
 
 <BaseLayout toc={toc}>
@@ -25,6 +26,18 @@ import { toc } from '../lib/content';
     </div>
   </section>
 
+  <ExperienceSection
+    id="work"
+    title="Work Experience"
+    subtitle="Industry roles and engineering work."
+    items={sortedWork}
+  />
+  <ExperienceSection
+    id="research"
+    title="Research Experience"
+    subtitle="Research positions, labs and collaborations."
+    items={sortedResearch}
+  />
   <AchievementsSection />
   <PublicationsSection />
 </BaseLayout>

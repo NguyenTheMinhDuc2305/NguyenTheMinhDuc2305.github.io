@@ -1,0 +1,159 @@
+---
+// Timeline kinh nghiệm – dùng chung cho Work Experience và Research Experience.
+import type { Experience } from '../data/experience';
+import { experienceId } from '../lib/content';
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  items: Experience[];
+}
+const { id, title, subtitle, items } = Astro.props;
+
+const toDate = (ym: string) => {
+  const [y, m = '1'] = ym.split('-');
+  return new Date(Number(y), Number(m) - 1);
+};
+const fmt = (ym?: string) =>
+  ym ? toDate(ym).toLocaleString('en-US', { month: 'short', year: 'numeric' }) : 'Present';
+
+const duration = (start: string, end?: string) => {
+  const s = toDate(start);
+  const e = end ? toDate(end) : new Date();
+  const months = Math.max(1, (e.getFullYear() - s.getFullYear()) * 12 + (e.getMonth() - s.getMonth()) + 1);
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  return [y && `${y} yr${y > 1 ? 's' : ''}`, m && `${m} mo${m > 1 ? 's' : ''}`].filter(Boolean).join(' ');
+};
+
+const initials = (org: string) =>
+  org
+    .replace(/\(.*?\)/g, '')
+    .split(/\s+/)
+    .filter((w) => /^[A-Za-z0-9]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('');
+---
+
+<section id={id} class="chapter">
+  <h2 class="chapter-title">{title}</h2>
+  {subtitle && <p class="chapter-subtitle">{subtitle}</p>}
+
+  {
+    items.length === 0 ? (
+      <p class="empty">Coming soon.</p>
+    ) : (
+      <ol class="timeline">
+        {items.map((e) => (
+          <li id={experienceId(id, e)} class="anchor item">
+            <span class="dot" aria-hidden="true">{initials(e.org)}</span>
+            <article class="card">
+              <div class="head">
+                <div>
+                  <h3 class="role">{e.role}</h3>
+                  <p class="org">
+                    {e.orgUrl ? (
+                      <a href={e.orgUrl} target="_blank" rel="noopener">{e.org}</a>
+                    ) : (
+                      e.org
+                    )}
+                    {e.location && <span class="loc"> · {e.location}</span>}
+                  </p>
+                </div>
+                <div class="when">
+                  <span class="period">
+                    {fmt(e.start)} – {fmt(e.end)}
+                  </span>
+                  <span class="dur">
+                    {duration(e.start, e.end)}
+                    {e.type && <> · {e.type}</>}
+                  </span>
+                </div>
+              </div>
+              {e.summary && <p class="summary">{e.summary}</p>}
+              {e.highlights && e.highlights.length > 0 && (
+                <ul class="highlights">
+                  {e.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              )}
+              {e.tags && e.tags.length > 0 && (
+                <ul class="tags">
+                  {e.tags.map((t) => <li>{t}</li>)}
+                </ul>
+              )}
+            </article>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</section>
+
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .item { position: relative; padding-left: 56px; }
+  .item + .item { margin-top: 0.25rem; }
+
+  .dot {
+    position: absolute;
+    left: 0;
+    top: 1rem;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .item:first-child .dot { border-color: var(--accent); }
+
+  .head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .role { margin: 0; font-size: 1.05rem; }
+  .org { margin: 0.15rem 0 0; font-weight: 500; }
+  .org a { color: var(--text); }
+  .org a:hover { color: var(--accent); }
+  .loc { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+
+  .when { text-align: right; }
+  .period { display: block; font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .dur { display: block; font-size: 0.8rem; color: var(--muted); }
+
+  .summary { margin: 0.6rem 0 0; font-size: 0.95rem; color: var(--muted); }
+  .highlights { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.93rem; }
+  .highlights li + li { margin-top: 0.25rem; }
+  .highlights li::marker { color: var(--accent); }
+
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.75rem 0 0; padding: 0; }
+  .tags li {
+    font-size: 0.75rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    .timeline::before { left: 15px; }
+    .item { padding-left: 44px; }
+    .dot { width: 32px; height: 32px; font-size: 0.7rem; border-radius: 8px; }
+    .when { text-align: left; }
+    .period, .dur { display: inline; }
+    .dur::before { content: ' · '; }
+  }
+</style>

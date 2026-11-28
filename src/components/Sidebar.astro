@@ -32,7 +32,8 @@ const initials = profile.name
           <li>
             <a href={`#${item.id}`} data-toc-link={item.id} class="toc-l1">
               <span class="num">{String(i + 1).padStart(2, '0')}</span>
-              {item.label}
+              <span class="label-full">{item.label}</span>
+              <span class="label-short">{item.shortLabel ?? item.label}</span>
             </a>
             {item.children && item.children.length > 0 && (
               <ol class="toc-sub">
@@ -165,10 +166,12 @@ const initials = profile.name
 
   .toc-l1 { padding: 0.4rem 0.6rem; font-weight: 600; }
   .toc-l1 .num { display: inline-block; width: 1.9rem; font-size: 0.78rem; color: var(--border); font-variant-numeric: tabular-nums; }
+  .label-short { display: none; }
   .toc-l1.active { color: var(--text); background: var(--bg-soft); }
   .toc-l1.active .num { color: var(--accent); }
 
   .toc-sub { margin: 0.15rem 0 0.4rem 1.35rem !important; border-left: 1px solid var(--border); }
+  .toc-l2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .toc-l2 { padding: 0.22rem 0.85rem; font-size: 0.88rem; border-radius: 0 6px 6px 0 !important; margin-left: -1px; border-left: 2px solid transparent; }
   .toc-l2.active { color: var(--accent); border-left-color: var(--accent); }
 
@@ -197,6 +200,8 @@ const initials = profile.name
     .toc::-webkit-scrollbar { display: none; }
     .toc > ol { display: flex; gap: 0.25rem; }
     .toc > ol > li + li { margin-top: 0; }
+    .label-full { display: none; }
+    .label-short { display: inline; }
     .toc-l1 { padding: 0.35rem 0.6rem; font-size: 0.88rem; white-space: nowrap; }
   }
 </style>

@@ -2,6 +2,7 @@
 // để anchor trong mục lục luôn khớp với id trong nội dung.
 import { achievements } from '../data/achievements';
 import { publications } from '../data/publications';
+import { workExperience, researchExperience, type Experience } from '../data/experience';
 
 export const slug = (s: string) =>
   s
@@ -28,22 +29,45 @@ export const publicationsByYear = groupBy(sortedPublications, (p) => p.year);
 export const achievementYearId = (year: string) => `achievements-${year}`;
 export const publicationId = (short: string) => `pub-${slug(short)}`;
 
+export const sortExperience = (items: Experience[]) =>
+  [...items].sort((a, b) => (b.end ?? '9999').localeCompare(a.end ?? '9999') || b.start.localeCompare(a.start));
+
+export const sortedWork = sortExperience(workExperience);
+export const sortedResearch = sortExperience(researchExperience);
+export const experienceId = (prefix: string, e: Experience) => `${prefix}-${slug(e.short ?? e.org)}-${e.start}`;
+
 export interface TocItem {
   id: string;
   label: string;
+  /** Nhãn ngắn dùng trên mobile */
+  shortLabel?: string;
   children?: TocItem[];
 }
 
 export const toc: TocItem[] = [
   { id: 'about', label: 'About' },
   {
+    id: 'work',
+    label: 'Work Experience',
+    shortLabel: 'Work',
+    children: sortedWork.map((e) => ({ id: experienceId('work', e), label: e.short ?? e.org })),
+  },
+  {
+    id: 'research',
+    label: 'Research Experience',
+    shortLabel: 'Research',
+    children: sortedResearch.map((e) => ({ id: experienceId('research', e), label: e.short ?? e.org })),
+  },
+  {
     id: 'achievements',
     label: 'Achievements',
+    shortLabel: 'Awards',
     children: achievementsByYear.map(([year]) => ({ id: achievementYearId(year), label: year })),
   },
   {
     id: 'publications',
     label: 'Publications',
+    shortLabel: 'Papers',
     children: sortedPublications.map((p) => ({ id: publicationId(p.short), label: p.short })),
   },
 ];
