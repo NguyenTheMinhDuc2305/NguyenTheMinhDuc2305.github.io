@@ -8,7 +8,7 @@ export const profile = {
   tagline:
     'I build and research AI systems that can perceive, understand and act in the world — from visual recognition and vision-language understanding to world models and decision making.',
   /** Hướng nghiên cứu – hiển thị dạng chip ở phần About */
-  interests: ['Computer Vision', 'Vision-Language Models', 'World Models', 'Reinforcement Learning'],
+  interests: ['Computer Vision', 'Vision-Language Models', 'World Models', 'Reinforcement Learning', 'Test-Time Adaptation'],
   email: 'nguyentheminhduc23052002@gmail.com',
   links: {
     github: 'https://github.com/NguyenTheMinhDuc2305',
