@@ -193,9 +193,10 @@ const initials = profile.name
     .identity .role, .toc-title, .toc-sub, .contact, .toc-l1 .num { display: none; }
     .identity .avatar { width: 34px; height: 34px; font-size: 0.85rem; }
     .identity .name { display: none; }
-    .toc { margin-left: auto; overflow-x: auto; }
+    .toc { margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .toc::-webkit-scrollbar { display: none; }
     .toc > ol { display: flex; gap: 0.25rem; }
     .toc > ol > li + li { margin-top: 0; }
-    .toc-l1 { padding: 0.35rem 0.7rem; font-size: 0.9rem; white-space: nowrap; }
+    .toc-l1 { padding: 0.35rem 0.6rem; font-size: 0.88rem; white-space: nowrap; }
   }
 </style>

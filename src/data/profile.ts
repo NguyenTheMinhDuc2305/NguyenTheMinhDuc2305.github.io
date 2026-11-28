@@ -1,12 +1,14 @@
 // Thông tin cá nhân hiển thị trên toàn site.
-// TODO: thay các giá trị placeholder bằng thông tin thật.
 
 export const profile = {
   name: 'Nguyen The Minh Duc',
   /** Các cách viết tên của bạn trong bài báo – sẽ được tự in đậm ở trang Publications */
   authorAliases: ['Nguyen The Minh Duc', 'The Minh Duc Nguyen', 'Duc Nguyen The Minh'],
-  role: 'Software Engineer', // TODO
-  tagline: 'Building reliable software and exploring research ideas.', // TODO
+  role: 'AI Engineer & AI Researcher',
+  tagline:
+    'I build and research AI systems that can perceive, understand and act in the world — from visual recognition and vision-language understanding to world models and decision making.',
+  /** Hướng nghiên cứu – hiển thị dạng chip ở phần About */
+  interests: ['Computer Vision', 'Vision-Language Models', 'World Models', 'Reinforcement Learning'],
   email: 'nguyentheminhduc23052002@gmail.com',
   links: {
     github: 'https://github.com/NguyenTheMinhDuc2305',
