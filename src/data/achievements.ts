@@ -19,7 +19,7 @@ export const achievements: Achievement[] = [
   {
     title: 'Best Paper Award – PRICAI 2025',
     issuer: 'Pacific Rim International Conference on Artificial Intelligence (PRICAI 2025)',
-    date: '2025-11',
+    date: '2025',
     category: 'Award',
     rank: 'Best Paper',
     description:
@@ -29,21 +29,21 @@ export const achievements: Achievement[] = [
   {
     title: 'Champion – FPT AI Hackathon 2025',
     issuer: 'FPT',
-    date: '2025', // TODO: thêm tháng nếu muốn, ví dụ '2025-08'
+    date: '2025',
     category: 'Competition',
     rank: 'Champion',
   },
   {
     title: 'Most Favourite Team – FTU Economy Hackathon',
     issuer: 'Foreign Trade University (FTU)',
-    date: '2025', // TODO: xác nhận năm (và tháng) của cuộc thi
+    date: '2021',
     category: 'Competition',
     rank: 'Most Favourite Team',
   },
   {
     title: 'Top 7 – BKAI Hackathon 2024 (Track OCR)',
     issuer: 'BKAI – Hanoi University of Science and Technology',
-    date: '2024', // TODO: thêm tháng nếu muốn
+    date: '2024',
     category: 'Competition',
     rank: 'Top 7',
   },
