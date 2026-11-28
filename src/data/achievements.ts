@@ -41,6 +41,24 @@ export const achievements: Achievement[] = [
     rank: 'Most Favourite Team',
   },
   {
+    title: 'HUST Academic Excellence Scholarship',
+    issuer: 'Hanoi University of Science and Technology (HUST)',
+    date: '2023',
+    category: 'Scholarship',
+    rank: 'Top 4 GPA',
+    description:
+      'Hanoi University of Science and Technology Scholarship for top 4 students with highest GPA in semester.',
+  },
+  {
+    title: 'HUST Academic Excellence Scholarship',
+    issuer: 'Hanoi University of Science and Technology (HUST)',
+    date: '2022',
+    category: 'Scholarship',
+    rank: 'Top 4 GPA',
+    description:
+      'Hanoi University of Science and Technology Scholarship for top 4 students with highest GPA in semester.',
+  },
+  {
     title: 'Top 7 – BKAI Hackathon 2024 (Track OCR)',
     issuer: 'BKAI – Hanoi University of Science and Technology',
     date: '2024',
