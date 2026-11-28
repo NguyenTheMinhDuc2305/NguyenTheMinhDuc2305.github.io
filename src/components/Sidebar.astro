@@ -1,0 +1,201 @@
+---
+// Mục lục kiểu "sách" bên trái: bấm để cuộn tới section, tự highlight mục đang đọc.
+import { profile } from '../data/profile';
+import type { TocItem } from '../lib/content';
+
+interface Props {
+  toc: TocItem[];
+}
+const { toc } = Astro.props;
+const initials = profile.name
+  .split(' ')
+  .filter(Boolean)
+  .slice(-2)
+  .map((w) => w[0])
+  .join('');
+---
+
+<aside class="sidebar">
+  <a href="#about" class="identity">
+    <span class="avatar" aria-hidden="true">{initials}</span>
+    <span>
+      <span class="name">{profile.name}</span>
+      <span class="role">{profile.role}</span>
+    </span>
+  </a>
+
+  <nav class="toc" aria-label="Table of contents">
+    <p class="toc-title">Contents</p>
+    <ol>
+      {
+        toc.map((item, i) => (
+          <li>
+            <a href={`#${item.id}`} data-toc-link={item.id} class="toc-l1">
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              {item.label}
+            </a>
+            {item.children && item.children.length > 0 && (
+              <ol class="toc-sub">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={`#${child.id}`} data-toc-link={child.id} class="toc-l2">
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <div class="contact">
+    <a href={`mailto:${profile.email}`}>Email</a>
+    <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+    {profile.links.linkedin && <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+    {profile.links.scholar && <a href={profile.links.scholar} target="_blank" rel="noopener">Scholar</a>}
+  </div>
+</aside>
+
+<script>
+  // Scrollspy: highlight mục lục theo section đang hiển thị.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const targets = links
+    .map((l) => document.getElementById(l.dataset.tocLink!))
+    .filter((el): el is HTMLElement => !!el);
+
+  const highlight = (id: string) => {
+    const activeIds = new Set<string>([id]);
+    // Khi mục con active thì mục cha cũng active.
+    const parent = links.find((l) => l.dataset.tocLink === id)?.closest('.toc-sub')?.previousElementSibling;
+    if (parent instanceof HTMLAnchorElement) activeIds.add(parent.dataset.tocLink!);
+    for (const l of links) l.classList.toggle('active', activeIds.has(l.dataset.tocLink!));
+  };
+
+  const setActive = () => {
+    // Mục "đang đọc" = phần tử cuối cùng có đỉnh đã vượt qua vạch 120px tính từ mép trên.
+    const line = Math.min(120, window.innerHeight * 0.3);
+    let current: HTMLElement | undefined;
+    for (const el of targets) if (el.getBoundingClientRect().top <= line) current = el;
+    // Cuộn tới cuối trang thì active mục cuối cùng.
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = targets.at(-1);
+    current ??= targets[0];
+    highlight(current.id);
+  };
+
+  // Khi bấm vào mục lục: highlight đúng mục đó ngay và "khoá" scrollspy cho tới khi cuộn xong,
+  // tránh việc mục ngắn ở cuối trang (không thể cuộn lên tận đỉnh) cướp highlight.
+  let locked = false;
+  let unlockTimer: number | undefined;
+  const unlockSoon = (ms = 150) => {
+    clearTimeout(unlockTimer);
+    unlockTimer = window.setTimeout(() => (locked = false), ms);
+  };
+  for (const link of links) {
+    link.addEventListener('click', () => {
+      locked = true;
+      highlight(link.dataset.tocLink!);
+      unlockSoon(1000); // phòng khi không cần cuộn (đã ở đúng vị trí)
+    });
+  }
+
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (locked) return unlockSoon();
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setActive();
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+  window.addEventListener('resize', setActive);
+  setActive();
+</script>
+
+<style>
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2.5rem 1.5rem 2rem 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .identity { display: flex; align-items: center; gap: 0.75rem; color: var(--text); }
+  .identity:hover { text-decoration: none; }
+  .avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    border: 1px solid var(--border);
+  }
+  .name { display: block; font-weight: 700; line-height: 1.3; }
+  .role { display: block; font-size: 0.85rem; color: var(--muted); }
+
+  .toc-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc > ol > li + li { margin-top: 0.35rem; }
+
+  .toc a { display: block; color: var(--muted); border-radius: 6px; transition: color 0.15s, background 0.15s; }
+  .toc a:hover { color: var(--text); text-decoration: none; }
+
+  .toc-l1 { padding: 0.4rem 0.6rem; font-weight: 600; }
+  .toc-l1 .num { display: inline-block; width: 1.9rem; font-size: 0.78rem; color: var(--border); font-variant-numeric: tabular-nums; }
+  .toc-l1.active { color: var(--text); background: var(--bg-soft); }
+  .toc-l1.active .num { color: var(--accent); }
+
+  .toc-sub { margin: 0.15rem 0 0.4rem 1.35rem !important; border-left: 1px solid var(--border); }
+  .toc-l2 { padding: 0.22rem 0.85rem; font-size: 0.88rem; border-radius: 0 6px 6px 0 !important; margin-left: -1px; border-left: 2px solid transparent; }
+  .toc-l2.active { color: var(--accent); border-left-color: var(--accent); }
+
+  .contact { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.88rem; }
+
+  /* Mobile: mục lục thành thanh ngang dính trên cùng */
+  @media (max-width: 900px) {
+    .sidebar {
+      position: sticky;
+      z-index: 20;
+      height: auto;
+      padding: 0.6rem 1rem;
+      gap: 0;
+      flex-direction: row;
+      align-items: center;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      overflow: visible;
+    }
+    .identity .role, .toc-title, .toc-sub, .contact, .toc-l1 .num { display: none; }
+    .identity .avatar { width: 34px; height: 34px; font-size: 0.85rem; }
+    .identity .name { display: none; }
+    .toc { margin-left: auto; overflow-x: auto; }
+    .toc > ol { display: flex; gap: 0.25rem; }
+    .toc > ol > li + li { margin-top: 0; }
+    .toc-l1 { padding: 0.35rem 0.7rem; font-size: 0.9rem; white-space: nowrap; }
+  }
+</style>

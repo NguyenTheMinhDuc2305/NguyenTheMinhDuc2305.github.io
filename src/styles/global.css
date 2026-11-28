@@ -34,8 +34,22 @@ a:hover { text-decoration: underline; }
 
 h1, h2, h3 { line-height: 1.25; }
 
-.page-title { font-size: 2rem; margin: 2.5rem 0 0.25rem; }
-.page-subtitle { color: var(--muted); margin: 0 0 1.5rem; }
+/* "Chương" của trang – mỗi section là một chương trong cuốn sách */
+.chapter { padding: 2.5rem 0 1rem; }
+.chapter + .chapter { border-top: 1px solid var(--border); margin-top: 2rem; }
+.chapter-title { font-size: 1.9rem; margin: 0 0 0.25rem; }
+.chapter-subtitle { color: var(--muted); margin: 0 0 1.5rem; }
+
+/* Khoảng cách khi cuộn tới anchor từ mục lục */
+.chapter, .anchor { scroll-margin-top: 1rem; }
+@media (max-width: 900px) {
+  .chapter, .anchor { scroll-margin-top: 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
 
 .year-heading {
   font-size: 1.1rem;

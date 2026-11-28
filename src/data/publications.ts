@@ -10,6 +10,8 @@ import vimedPetFig from '../assets/publications/vimed-pet.png';
 export type PublicationType = 'Journal' | 'Conference' | 'Preprint' | 'Thesis';
 
 export interface Publication {
+  /** Tên ngắn hiển thị trong mục lục bên trái, ví dụ 'MMAP' (cũng dùng làm anchor #id) */
+  short: string;
   title: string;
   authors: string[];
   venue: string;
@@ -38,6 +40,7 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
+    short: 'DualTTA',
     title: 'Dual Strategies for Test-Time Adaptation',
     authors: ['Nam Nguyen Phuong', 'Duc Nguyen The Minh', 'Phi Le Nguyen', 'Ehsan Abbasnejad', 'Minh Hoai'],
     venue: 'Findings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR Findings 2026)',
@@ -58,6 +61,7 @@ export const publications: Publication[] = [
     },
   },
   {
+    short: 'MMAP',
     title: 'MMAP: A Multi-Magnification and Prototype-Aware Architecture for Predicting Spatial Gene Expression',
     authors: [
       'Hai Dang Nguyen',
@@ -88,6 +92,7 @@ export const publications: Publication[] = [
     },
   },
   {
+    short: 'ViMed-PET',
     title:
       'Toward a Vision-Language Foundation Model for Medical Data: Multimodal Dataset and Benchmarks for Vietnamese PET/CT Report Generation',
     authors: [

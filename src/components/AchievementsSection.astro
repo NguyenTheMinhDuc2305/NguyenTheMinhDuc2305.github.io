@@ -1,18 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import FilterChips from '../components/FilterChips.astro';
+import FilterChips from './FilterChips.astro';
 import { achievements } from '../data/achievements';
+import { achievementsByYear, achievementYearId } from '../lib/content';
 
-const sorted = [...achievements].sort((a, b) => b.date.localeCompare(a.date));
-
-const byYear = new Map<string, typeof sorted>();
-for (const item of sorted) {
-  const year = item.date.slice(0, 4);
-  byYear.set(year, [...(byYear.get(year) ?? []), item]);
-}
-
-const categories = [...new Set(sorted.map((a) => a.category))];
-
+const categories = [...new Set(achievements.map((a) => a.category))];
 const rankIcon = (rank: string) => (/champion|best|first|1st|gold/i.test(rank) ? '🏆' : '🏅');
 
 const formatDate = (date: string) => {
@@ -22,32 +13,32 @@ const formatDate = (date: string) => {
 };
 ---
 
-<BaseLayout title="Achievements" description="Awards, competitions, scholarships and certifications.">
-  <h1 class="page-title">Achievements</h1>
-  <p class="page-subtitle">Awards, competitions, scholarships and certifications.</p>
+<section id="achievements" class="chapter" data-filter-scope>
+  <h2 class="chapter-title">Achievements</h2>
+  <p class="chapter-subtitle">Awards, competitions, scholarships and certifications.</p>
 
   {
-    sorted.length === 0 ? (
+    achievements.length === 0 ? (
       <p class="empty">No achievements yet.</p>
     ) : (
-      <section data-filter-scope>
+      <>
         <FilterChips options={categories} />
-        {[...byYear].map(([year, items]) => (
-          <div data-filter-group>
-            <h2 class="year-heading">{year}</h2>
+        {achievementsByYear.map(([year, items]) => (
+          <div data-filter-group id={achievementYearId(year)} class="anchor">
+            <h3 class="year-heading">{year}</h3>
             {items.map((a) => (
               <article class="card" data-filter-item={a.category}>
                 <div class="badges">
                   {a.rank && <span class="badge badge-award">{rankIcon(a.rank)} {a.rank}</span>}
                   <span class="badge">{a.category}</span>
                 </div>
-                <h3 class="title">
+                <h4 class="title">
                   {a.link ? (
                     <a href={a.link} target="_blank" rel="noopener">{a.title}</a>
                   ) : (
                     a.title
                   )}
-                </h3>
+                </h4>
                 <p class="meta">
                   {a.issuer} · <time datetime={a.date}>{formatDate(a.date)}</time>
                 </p>
@@ -56,13 +47,12 @@ const formatDate = (date: string) => {
             ))}
           </div>
         ))}
-      </section>
+      </>
     )
   }
-</BaseLayout>
+</section>
 
 <style>
-  .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
   .title { font-size: 1.05rem; margin: 0; }
   .title a { color: var(--text); }
   .title a:hover { color: var(--accent); }
