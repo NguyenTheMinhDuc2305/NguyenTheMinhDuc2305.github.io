@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilterChips from '../components/FilterChips.astro';
+import { achievements } from '../data/achievements';
+
+const sorted = [...achievements].sort((a, b) => b.date.localeCompare(a.date));
+
+const byYear = new Map<string, typeof sorted>();
+for (const item of sorted) {
+  const year = item.date.slice(0, 4);
+  byYear.set(year, [...(byYear.get(year) ?? []), item]);
+}
+
+const categories = [...new Set(sorted.map((a) => a.category))];
+
+const formatDate = (date: string) => {
+  const [y, m] = date.split('-');
+  if (!m) return y;
+  return new Date(Number(y), Number(m) - 1).toLocaleString('en-US', { month: 'short', year: 'numeric' });
+};
+---
+
+<BaseLayout title="Achievements" description="Awards, competitions, scholarships and certifications.">
+  <h1 class="page-title">Achievements</h1>
+  <p class="page-subtitle">Awards, competitions, scholarships and certifications.</p>
+
+  {
+    sorted.length === 0 ? (
+      <p class="empty">No achievements yet.</p>
+    ) : (
+      <section data-filter-scope>
+        <FilterChips options={categories} />
+        {[...byYear].map(([year, items]) => (
+          <div data-filter-group>
+            <h2 class="year-heading">{year}</h2>
+            {items.map((a) => (
+              <article class="card" data-filter-item={a.category}>
+                <div class="row">
+                  <h3 class="title">
+                    {a.link ? (
+                      <a href={a.link} target="_blank" rel="noopener">{a.title}</a>
+                    ) : (
+                      a.title
+                    )}
+                  </h3>
+                  <span class="badge">{a.category}</span>
+                </div>
+                <p class="meta">
+                  {a.issuer} · <time datetime={a.date}>{formatDate(a.date)}</time>
+                </p>
+                {a.description && <p class="desc">{a.description}</p>}
+              </article>
+            ))}
+          </div>
+        ))}
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .title { font-size: 1.05rem; margin: 0; }
+  .title a { color: var(--text); }
+  .title a:hover { color: var(--accent); }
+  .meta { margin: 0.2rem 0 0; }
+  .desc { margin: 0.5rem 0 0; font-size: 0.95rem; }
+</style>

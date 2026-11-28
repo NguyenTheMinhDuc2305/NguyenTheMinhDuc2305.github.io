@@ -1,0 +1,131 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = `${profile.name} – ${profile.role}. ${profile.tagline}` } = Astro.props;
+const fullTitle = title ? `${title} | ${profile.name}` : profile.name;
+
+const tabs = [
+  { label: 'Achievements', href: '/achievements/' },
+  { label: 'Publications', href: '/publications/' },
+];
+
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">{profile.name}</a>
+        <nav class="tabs" aria-label="Main">
+          {
+            tabs.map((tab) => (
+              <a
+                href={tab.href}
+                class="tab"
+                aria-current={current.startsWith(tab.href) ? 'page' : undefined}
+              >
+                {tab.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {year} {profile.name}</span>
+        <span class="footer-links">
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+          {profile.links.linkedin && <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+          {profile.links.scholar && <a href={profile.links.scholar} target="_blank" rel="noopener">Scholar</a>}
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 60px;
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); }
+  .brand:hover { text-decoration: none; color: var(--accent); }
+
+  .tabs { display: flex; gap: 0.25rem; }
+  .tab {
+    position: relative;
+    padding: 1.1rem 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .tab:hover { color: var(--text); text-decoration: none; }
+  .tab[aria-current='page'] { color: var(--text); font-weight: 600; }
+  .tab[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  main { min-height: calc(100vh - 140px); padding-bottom: 3rem; }
+
+  .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .footer-links { display: flex; gap: 1rem; }
+
+  @media (max-width: 560px) {
+    .header-inner { justify-content: center; padding-top: 0.5rem; }
+    .tab { padding: 0.6rem 0.75rem 0.9rem; }
+  }
+</style>

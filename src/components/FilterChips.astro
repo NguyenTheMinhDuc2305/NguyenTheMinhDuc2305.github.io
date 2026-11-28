@@ -1,0 +1,37 @@
+---
+// Bộ lọc dạng chip. Các phần tử cần lọc phải có attribute `data-filter-item="<giá trị>"`
+// và nằm trong cùng `[data-filter-scope]`. Tiêu đề nhóm (năm) có `data-filter-group`
+// sẽ tự ẩn khi không còn item nào hiển thị.
+interface Props {
+  options: string[];
+}
+const { options } = Astro.props;
+---
+
+<div class="filters" role="group" aria-label="Filter">
+  <button type="button" class="chip" data-filter-value="all" aria-pressed="true">All</button>
+  {options.map((opt) => (
+    <button type="button" class="chip" data-filter-value={opt} aria-pressed="false">{opt}</button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter-scope]').forEach((scope) => {
+    const chips = scope.querySelectorAll<HTMLButtonElement>('[data-filter-value]');
+    const items = scope.querySelectorAll<HTMLElement>('[data-filter-item]');
+    const groups = scope.querySelectorAll<HTMLElement>('[data-filter-group]');
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const value = chip.dataset.filterValue;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        items.forEach((item) => {
+          item.hidden = value !== 'all' && item.dataset.filterItem !== value;
+        });
+        groups.forEach((group) => {
+          group.hidden = !group.querySelector('[data-filter-item]:not([hidden])');
+        });
+      }),
+    );
+  });
+</script>

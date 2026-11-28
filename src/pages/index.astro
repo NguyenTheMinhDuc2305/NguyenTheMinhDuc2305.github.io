@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+import { achievements } from '../data/achievements';
+import { publications } from '../data/publications';
+
+const latestAchievements = [...achievements].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const latestPublications = [...publications].sort((a, b) => b.year - a.year).slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>{profile.name}</h1>
+    <p class="role">{profile.role}</p>
+    <p class="tagline">{profile.tagline}</p>
+    <div class="contact">
+      <a class="link-btn" href={`mailto:${profile.email}`}>Email</a>
+      <a class="link-btn" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+      {profile.links.linkedin && <a class="link-btn" href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+      {profile.links.scholar && <a class="link-btn" href={profile.links.scholar} target="_blank" rel="noopener">Google Scholar</a>}
+    </div>
+  </section>
+
+  <section class="overview">
+    <a href="/achievements/" class="card summary">
+      <span class="count">{achievements.length}</span>
+      <span class="label">Achievements</span>
+      <ul>
+        {latestAchievements.map((a) => <li>{a.title}</li>)}
+      </ul>
+      <span class="more">View all →</span>
+    </a>
+    <a href="/publications/" class="card summary">
+      <span class="count">{publications.length}</span>
+      <span class="label">Publications</span>
+      <ul>
+        {latestPublications.map((p) => <li>{p.title}</li>)}
+      </ul>
+      <span class="more">View all →</span>
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding: 3.5rem 0 2rem; }
+  .hero h1 { font-size: 2.4rem; margin: 0; }
+  .role { font-size: 1.15rem; color: var(--accent); font-weight: 600; margin: 0.25rem 0 0; }
+  .tagline { color: var(--muted); max-width: 60ch; margin: 0.75rem 0 0.5rem; }
+
+  .overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .summary { display: flex; flex-direction: column; color: var(--text); margin: 0; }
+  .summary:hover { text-decoration: none; }
+  .count { font-size: 2rem; font-weight: 700; line-height: 1; color: var(--accent); }
+  .label { font-weight: 600; margin-top: 0.25rem; }
+  .summary ul { margin: 0.75rem 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.9rem; flex: 1; }
+  .summary li { margin-bottom: 0.25rem; }
+  .more { font-size: 0.9rem; color: var(--accent); font-weight: 500; }
+</style>

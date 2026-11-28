@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilterChips from '../components/FilterChips.astro';
+import { publications } from '../data/publications';
+import { profile } from '../data/profile';
+
+const sorted = [...publications].sort((a, b) => b.year - a.year);
+
+const byYear = new Map<number, typeof sorted>();
+for (const pub of sorted) {
+  byYear.set(pub.year, [...(byYear.get(pub.year) ?? []), pub]);
+}
+
+const types = [...new Set(sorted.map((p) => p.type))];
+
+const linkLabels = { pdf: 'PDF', doi: 'DOI', arxiv: 'arXiv', code: 'Code' } as const;
+---
+
+<BaseLayout title="Publications" description="Research papers, articles and preprints.">
+  <h1 class="page-title">Publications</h1>
+  <p class="page-subtitle">
+    Research papers, articles and preprints.
+    {profile.links.scholar && (
+      <>
+        {' '}See also <a href={profile.links.scholar} target="_blank" rel="noopener">Google Scholar</a>.
+      </>
+    )}
+  </p>
+
+  {
+    sorted.length === 0 ? (
+      <p class="empty">No publications yet.</p>
+    ) : (
+      <section data-filter-scope>
+        <FilterChips options={types} />
+        {[...byYear].map(([year, pubs]) => (
+          <div data-filter-group>
+            <h2 class="year-heading">{year}</h2>
+            {pubs.map((p) => (
+              <article class:list={['card', { highlight: p.highlight }]} data-filter-item={p.type}>
+                <div class="row">
+                  <h3 class="title">{p.title}</h3>
+                  <span class="badge">{p.type}</span>
+                </div>
+                <p class="authors">
+                  {p.authors.map((author, i) => (
+                    <>
+                      {author === profile.authorName ? <strong>{author}</strong> : author}
+                      {i < p.authors.length - 1 && ', '}
+                    </>
+                  ))}
+                </p>
+                <p class="meta venue">{p.venue}</p>
+                {p.abstract && (
+                  <details>
+                    <summary>Abstract</summary>
+                    <p>{p.abstract}</p>
+                  </details>
+                )}
+                {p.links && (
+                  <div>
+                    {(Object.keys(linkLabels) as (keyof typeof linkLabels)[])
+                      .filter((k) => p.links?.[k])
+                      .map((k) => (
+                        <a class="link-btn" href={p.links![k]} target="_blank" rel="noopener">
+                          {linkLabels[k]}
+                        </a>
+                      ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        ))}
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .title { font-size: 1.05rem; margin: 0; }
+  .authors { margin: 0.35rem 0 0; font-size: 0.95rem; }
+  .venue { margin: 0.1rem 0 0; font-style: italic; }
+  .highlight { border-left: 4px solid var(--accent); }
+  details { margin-top: 0.5rem; font-size: 0.92rem; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+  details p { margin: 0.4rem 0 0; color: var(--muted); }
+</style>
