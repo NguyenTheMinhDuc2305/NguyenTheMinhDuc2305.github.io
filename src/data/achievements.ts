@@ -1,6 +1,5 @@
 // Danh sách thành tích. Thêm một object mới vào mảng là trang tự cập nhật.
 // Thứ tự không quan trọng – trang sẽ tự sắp xếp theo ngày (mới nhất trước).
-// TODO: thay dữ liệu mẫu bên dưới bằng dữ liệu thật.
 
 export type AchievementCategory = 'Award' | 'Competition' | 'Scholarship' | 'Certification';
 
@@ -10,6 +9,8 @@ export interface Achievement {
   /** Định dạng 'YYYY-MM' hoặc 'YYYY' */
   date: string;
   category: AchievementCategory;
+  /** Thứ hạng / danh hiệu, hiển thị dạng badge vàng, ví dụ 'Champion', 'Top 7' */
+  rank?: string;
   description?: string;
   link?: string;
 }
@@ -20,38 +21,30 @@ export const achievements: Achievement[] = [
     issuer: 'Pacific Rim International Conference on Artificial Intelligence (PRICAI 2025)',
     date: '2025-11',
     category: 'Award',
+    rank: 'Best Paper',
     description:
       'For the paper "MMAP: A Multi-Magnification and Prototype-Aware Architecture for Predicting Spatial Gene Expression".',
     link: 'https://doi.org/10.1007/978-981-95-7084-3_24',
   },
-  // ---- Dữ liệu mẫu bên dưới – TODO: thay bằng thành tích thật hoặc xoá đi ----
   {
-    title: 'First Prize – Example Programming Contest',
-    issuer: 'Example University',
-    date: '2024-11',
+    title: 'Champion – FPT AI Hackathon 2025',
+    issuer: 'FPT',
+    date: '2025', // TODO: thêm tháng nếu muốn, ví dụ '2025-08'
     category: 'Competition',
-    description: 'Placeholder – mô tả ngắn về thành tích, vai trò của bạn và kết quả đạt được.',
-    link: 'https://example.com',
+    rank: 'Champion',
   },
   {
-    title: 'Academic Excellence Scholarship',
-    issuer: 'Example University',
-    date: '2023-09',
-    category: 'Scholarship',
-    description: 'Placeholder – awarded to top students of the academic year.',
+    title: 'Most Favourite Team – FTU Economy Hackathon',
+    issuer: 'Foreign Trade University (FTU)',
+    date: '2025', // TODO: xác nhận năm (và tháng) của cuộc thi
+    category: 'Competition',
+    rank: 'Most Favourite Team',
   },
   {
-    title: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    date: '2023-05',
-    category: 'Certification',
-    link: 'https://example.com',
-  },
-  {
-    title: 'Best Paper Award',
-    issuer: 'Example Conference 2022',
-    date: '2022-12',
-    category: 'Award',
-    description: 'Placeholder – for the paper "An Example Title".',
+    title: 'Top 7 – BKAI Hackathon 2024 (Track OCR)',
+    issuer: 'BKAI – Hanoi University of Science and Technology',
+    date: '2024', // TODO: thêm tháng nếu muốn
+    category: 'Competition',
+    rank: 'Top 7',
   },
 ];
