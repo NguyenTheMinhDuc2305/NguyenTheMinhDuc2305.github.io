@@ -8,12 +8,14 @@ interface Props {
 const { options } = Astro.props;
 ---
 
+{options.length > 1 && (
 <div class="filters" role="group" aria-label="Filter">
   <button type="button" class="chip" data-filter-value="all" aria-pressed="true">All</button>
   {options.map((opt) => (
     <button type="button" class="chip" data-filter-value={opt} aria-pressed="false">{opt}</button>
   ))}
 </div>
+)}
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-filter-scope]').forEach((scope) => {

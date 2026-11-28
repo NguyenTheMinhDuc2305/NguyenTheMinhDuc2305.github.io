@@ -16,6 +16,16 @@ export interface Achievement {
 
 export const achievements: Achievement[] = [
   {
+    title: 'Best Paper Award – PRICAI 2025',
+    issuer: 'Pacific Rim International Conference on Artificial Intelligence (PRICAI 2025)',
+    date: '2025-11',
+    category: 'Award',
+    description:
+      'For the paper "MMAP: A Multi-Magnification and Prototype-Aware Architecture for Predicting Spatial Gene Expression".',
+    link: 'https://doi.org/10.1007/978-981-95-7084-3_24',
+  },
+  // ---- Dữ liệu mẫu bên dưới – TODO: thay bằng thành tích thật hoặc xoá đi ----
+  {
     title: 'First Prize – Example Programming Contest',
     issuer: 'Example University',
     date: '2024-11',

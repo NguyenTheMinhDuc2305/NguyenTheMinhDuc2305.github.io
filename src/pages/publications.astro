@@ -14,6 +14,7 @@ for (const pub of sorted) {
 const types = [...new Set(sorted.map((p) => p.type))];
 
 const linkLabels = { pdf: 'PDF', doi: 'DOI', arxiv: 'arXiv', code: 'Code' } as const;
+const isMe = (author: string) => profile.authorAliases.includes(author);
 ---
 
 <BaseLayout title="Publications" description="Research papers, articles and preprints.">
@@ -38,14 +39,15 @@ const linkLabels = { pdf: 'PDF', doi: 'DOI', arxiv: 'arXiv', code: 'Code' } as c
             <h2 class="year-heading">{year}</h2>
             {pubs.map((p) => (
               <article class:list={['card', { highlight: p.highlight }]} data-filter-item={p.type}>
-                <div class="row">
-                  <h3 class="title">{p.title}</h3>
-                  <span class="badge">{p.type}</span>
+                <div class="badges">
+                  <span class="badge">{p.venueShort ?? p.type}</span>
+                  {p.award && <span class="badge badge-award">🏆 {p.award}</span>}
                 </div>
+                <h3 class="title">{p.title}</h3>
                 <p class="authors">
                   {p.authors.map((author, i) => (
                     <>
-                      {author === profile.authorName ? <strong>{author}</strong> : author}
+                      {isMe(author) ? <strong class="me">{author}</strong> : author}
                       {i < p.authors.length - 1 && ', '}
                     </>
                   ))}
@@ -78,8 +80,10 @@ const linkLabels = { pdf: 'PDF', doi: 'DOI', arxiv: 'arXiv', code: 'Code' } as c
 </BaseLayout>
 
 <style>
-  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
   .title { font-size: 1.05rem; margin: 0; }
+  .me { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .authors { color: var(--muted); }
   .authors { margin: 0.35rem 0 0; font-size: 0.95rem; }
   .venue { margin: 0.1rem 0 0; font-style: italic; }
   .highlight { border-left: 4px solid var(--accent); }

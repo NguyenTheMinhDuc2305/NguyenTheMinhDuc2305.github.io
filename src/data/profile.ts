@@ -3,8 +3,8 @@
 
 export const profile = {
   name: 'Nguyen The Minh Duc',
-  /** Tên dùng để tự in đậm trong danh sách tác giả ở trang Publications */
-  authorName: 'Nguyen The Minh Duc',
+  /** Các cách viết tên của bạn trong bài báo – sẽ được tự in đậm ở trang Publications */
+  authorAliases: ['Nguyen The Minh Duc', 'The Minh Duc Nguyen', 'Duc Nguyen The Minh'],
   role: 'Software Engineer', // TODO
   tagline: 'Building reliable software and exploring research ideas.', // TODO
   email: 'nguyentheminhduc23052002@gmail.com',
