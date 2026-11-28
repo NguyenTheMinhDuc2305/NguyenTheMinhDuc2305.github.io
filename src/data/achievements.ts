@@ -47,7 +47,7 @@ export const achievements: Achievement[] = [
     category: 'Scholarship',
     rank: 'Top 4 GPA',
     description:
-      'Hanoi University of Science and Technology Scholarship for top 4 students with highest GPA in semester.',
+      'Hanoi University of Science and Technology Scholarship for top 4 students with highest GPA.',
   },
   {
     title: 'HUST Academic Excellence Scholarship',
@@ -56,7 +56,7 @@ export const achievements: Achievement[] = [
     category: 'Scholarship',
     rank: 'Top 4 GPA',
     description:
-      'Hanoi University of Science and Technology Scholarship for top 4 students with highest GPA in semester.',
+      'Hanoi University of Science and Technology Scholarship for top 4 students with highest GPA.',
   },
   {
     title: 'Top 7 – BKAI Hackathon 2024 (Track OCR)',
