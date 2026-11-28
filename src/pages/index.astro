@@ -3,8 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AchievementsSection from '../components/AchievementsSection.astro';
 import PublicationsSection from '../components/PublicationsSection.astro';
 import { profile } from '../data/profile';
-import { achievements } from '../data/achievements';
-import { publications } from '../data/publications';
 import { toc } from '../lib/content';
 ---
 
@@ -18,10 +16,6 @@ import { toc } from '../lib/content';
       <ul>
         {profile.interests.map((topic) => <li>{topic}</li>)}
       </ul>
-    </div>
-    <div class="stats">
-      <a href="#achievements"><strong>{achievements.length}</strong> Achievements</a>
-      <a href="#publications"><strong>{publications.length}</strong> Publications</a>
     </div>
     <div class="contact">
       <a class="link-btn" href={`mailto:${profile.email}`}>Email</a>
@@ -64,7 +58,4 @@ import { toc } from '../lib/content';
     .hero h1 { font-size: 1.9rem; }
     .role { font-size: 1.05rem; }
   }
-  .stats { display: flex; gap: 1.5rem; margin-bottom: 0.5rem; }
-  .stats a { color: var(--muted); }
-  .stats strong { color: var(--text); font-size: 1.2rem; margin-right: 0.25rem; }
 </style>
