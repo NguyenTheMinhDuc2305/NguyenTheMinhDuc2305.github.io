@@ -10,7 +10,11 @@ interface Props {
   toc: TocItem[];
 }
 
-const { title, description = `${profile.name} – ${profile.role}. ${profile.tagline}`, toc } = Astro.props;
+const {
+  title,
+  description = `${profile.name} – ${profile.role}. Research interests: ${profile.interests.join(', ')}.`,
+  toc,
+} = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : profile.name;
 const year = new Date().getFullYear();
 ---
