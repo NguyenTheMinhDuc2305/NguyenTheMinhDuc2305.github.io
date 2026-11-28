@@ -2,6 +2,7 @@
 // để anchor trong mục lục luôn khớp với id trong nội dung.
 import { achievements } from '../data/achievements';
 import { publications } from '../data/publications';
+import { projects } from '../data/projects';
 import { workExperience, researchExperience, type Experience } from '../data/experience';
 
 export const slug = (s: string) =>
@@ -36,6 +37,8 @@ export const sortedWork = sortExperience(workExperience);
 export const sortedResearch = sortExperience(researchExperience);
 export const experienceId = (prefix: string, e: Experience) => `${prefix}-${slug(e.short ?? e.org)}-${e.start}`;
 
+export const projectId = (name: string) => `project-${slug(name)}`;
+
 export interface TocItem {
   id: string;
   label: string;
@@ -69,5 +72,10 @@ export const toc: TocItem[] = [
     label: 'Publications',
     shortLabel: 'Papers',
     children: sortedPublications.map((p) => ({ id: publicationId(p.short), label: p.short })),
+  },
+  {
+    id: 'projects',
+    label: 'Projects',
+    children: projects.map((p) => ({ id: projectId(p.name), label: p.name })),
   },
 ];

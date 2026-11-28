@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+import { projectId } from '../lib/content';
+
+const linkLabels = { code: 'Code', demo: 'Demo', paper: 'Paper' } as const;
+---
+
+<section id="projects" class="chapter">
+  <h2 class="chapter-title">Projects</h2>
+  <p class="chapter-subtitle">Selected projects and open-source work.</p>
+
+  {
+    projects.length === 0 ? (
+      <p class="empty">Coming soon.</p>
+    ) : (
+      <div class="grid">
+        {projects.map((p) => (
+          <article id={projectId(p.name)} class:list={['card', 'anchor', 'project', { highlight: p.highlight }]}>
+            {p.image && (
+              <div class="thumb">
+                <Image src={p.image.src} alt={p.image.alt} widths={[400, 800]} sizes="(max-width: 900px) 100vw, 400px" format="webp" />
+              </div>
+            )}
+            <div class="head">
+              <h3 class="name">{p.name}</h3>
+              {p.period && <span class="period">{p.period}</span>}
+            </div>
+            {p.role && <p class="role">{p.role}</p>}
+            <p class="desc">{p.description}</p>
+            {p.tags && p.tags.length > 0 && (
+              <ul class="tags">
+                {p.tags.map((t) => <li>{t}</li>)}
+              </ul>
+            )}
+            {p.links && (
+              <div class="links">
+                {(Object.keys(linkLabels) as (keyof typeof linkLabels)[])
+                  .filter((k) => p.links?.[k])
+                  .map((k) => (
+                    <a class="link-btn" href={p.links![k]} target="_blank" rel="noopener">
+                      {linkLabels[k]}
+                    </a>
+                  ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .project { display: flex; flex-direction: column; margin: 0; }
+  .highlight { border-top: 3px solid var(--accent); }
+
+  .thumb { margin: -1rem -1.25rem 0.9rem; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; background: #fff; }
+  .thumb :global(img) { display: block; width: 100%; height: 170px; object-fit: cover; }
+
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+  .name { margin: 0; font-size: 1.05rem; }
+  .period { flex: none; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .role { margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+  .desc { margin: 0.5rem 0 0; font-size: 0.93rem; color: var(--muted); flex: 1; }
+
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.75rem 0 0; padding: 0; }
+  .tags li { font-size: 0.75rem; padding: 0.1rem 0.55rem; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); }
+  .links { margin-top: 0.25rem; }
+</style>

@@ -73,6 +73,14 @@ const initials = profile.name
     const parent = links.find((l) => l.dataset.tocLink === id)?.closest('.toc-sub')?.previousElementSibling;
     if (parent instanceof HTMLAnchorElement) activeIds.add(parent.dataset.tocLink!);
     for (const l of links) l.classList.toggle('active', activeIds.has(l.dataset.tocLink!));
+
+    // Mobile: thanh mục lục ngang tự cuộn để mục đang active luôn nằm trong tầm nhìn.
+    const nav = document.querySelector<HTMLElement>('.toc');
+    const activeL1 = document.querySelector<HTMLElement>('.toc-l1.active');
+    if (nav && activeL1 && nav.scrollWidth > nav.clientWidth) {
+      const left = activeL1.offsetLeft - nav.offsetLeft - (nav.clientWidth - activeL1.offsetWidth) / 2;
+      if (Math.abs(nav.scrollLeft - left) > 4) nav.scrollTo({ left, behavior: 'smooth' });
+    }
   };
 
   const setActive = () => {
