@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import FilterChips from './FilterChips.astro';
+import AwardIcon from './AwardIcon.astro';
 import { profile } from '../data/profile';
 import { publicationsByYear, publicationId, sortedPublications } from '../lib/content';
 
@@ -32,12 +33,17 @@ const isMe = (author: string) => profile.authorAliases.includes(author);
             {pubs.map((p) => (
               <article
                 id={publicationId(p.short)}
-                class:list={['card', 'anchor', { highlight: p.highlight }]}
+                class:list={['card', 'anchor', { featured: p.highlight }]}
                 data-filter-item={p.type}
               >
                 <div class="badges">
                   <span class="badge">{p.venueShort ?? p.type}</span>
-                  {p.award && <span class="badge badge-award">🏆 {p.award}</span>}
+                  {p.award && (
+                    <span class="badge badge-award">
+                      <AwardIcon />
+                      {p.award}
+                    </span>
+                  )}
                 </div>
                 <h4 class="title">{p.title}</h4>
                 <p class="authors">
@@ -90,24 +96,30 @@ const isMe = (author: string) => profile.authorAliases.includes(author);
   }
 
   <dialog id="lightbox" aria-label="Enlarged figure">
-    <img alt="" />
-    <p class="lb-hint">Click anywhere or press Esc to close</p>
+    <button type="button" class="lb-close" autofocus>Close</button>
+    <div class="lb-frame"></div>
   </dialog>
 </section>
 
 <script>
   const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
-  const lbImg = dialog?.querySelector('img');
+  const frame = dialog?.querySelector('.lb-frame');
   document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]').forEach((link) =>
     link.addEventListener('click', (e) => {
-      if (!dialog || !lbImg) return;
+      if (!dialog || !frame) return;
       e.preventDefault();
-      lbImg.src = link.href;
-      lbImg.alt = link.querySelector('img')?.alt ?? '';
+      // Ảnh được tạo khi mở, để không có thẻ <img> rỗng trong HTML.
+      const img = new Image();
+      img.src = link.href;
+      img.alt = link.querySelector('img')?.alt ?? '';
+      frame.replaceChildren(img);
       dialog.showModal();
     }),
   );
-  dialog?.addEventListener('click', () => dialog.close());
+  // Đóng khi bấm nút Close hoặc bấm ra vùng nền; Esc do <dialog> xử lý sẵn.
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog || (e.target as HTMLElement).closest('.lb-close')) dialog.close();
+  });
 </script>
 
 <style>
@@ -115,7 +127,6 @@ const isMe = (author: string) => profile.authorAliases.includes(author);
   .me { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
   .authors { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--muted); }
   .venue { margin: 0.1rem 0 0; font-style: italic; }
-  .highlight { border-left: 4px solid var(--accent); }
 
   .paper-fig { margin: 0.9rem 0 0.25rem; }
   .fig-link {
@@ -128,22 +139,50 @@ const isMe = (author: string) => profile.authorAliases.includes(author);
   }
   .fig-link:hover { box-shadow: 0 0 0 2px var(--accent); }
   .fig-link :global(img) { display: block; width: 100%; height: auto; }
-  figcaption { margin-top: 0.45rem; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  figcaption { max-width: 62ch; margin-top: 0.45rem; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
 
   #lightbox {
     max-width: 96vw;
     max-height: 94vh;
-    padding: 1rem;
+    padding: 0.75rem;
     border: none;
     border-radius: 12px;
     background: #fff;
-    cursor: zoom-out;
   }
   #lightbox::backdrop { background: rgba(0, 0, 0, 0.85); }
-  #lightbox img { display: block; max-width: calc(96vw - 2rem); max-height: calc(94vh - 4rem); width: auto; height: auto; }
-  .lb-hint { margin: 0.5rem 0 0; text-align: center; font-size: 0.8rem; color: #666; }
+  .lb-frame :global(img) { display: block; max-width: calc(96vw - 2rem); max-height: calc(94vh - 4rem); width: auto; height: auto; }
+  .lb-close {
+    display: block;
+    min-height: 44px;
+    margin: 0 0 0.5rem auto;
+    padding: 0 1rem;
+    border: 1px solid #d4d4d4;
+    border-radius: 8px;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lb-close:hover { background: #f2f2f2; }
+  .lb-close:focus-visible { outline-color: #1d5fd6; }
 
   details { margin-top: 0.5rem; font-size: 0.92rem; }
-  summary { cursor: pointer; color: var(--accent); font-weight: 500; }
-  details p { margin: 0.4rem 0 0; color: var(--muted); }
+  summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; color: var(--accent); font-weight: 500; }
+  summary { list-style: none; gap: 0.45rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease-out;
+  }
+  details[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+  @media (prefers-reduced-motion: reduce) { summary::before { transition: none; } }
+  @media (pointer: coarse) { summary { min-height: 44px; } }
+  details p { max-width: 65ch; margin: 0.4rem 0 0; color: var(--muted); }
 </style>

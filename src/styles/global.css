@@ -4,8 +4,11 @@
   --bg-soft: #0f0f0f;
   --text: #ededed;
   --muted: #a1a1a1;
+  /* Chữ phụ thứ cấp (số chương, nhãn) – vẫn đạt ≥4.5:1 trên nền đen */
+  --subtle: #8a8a8a;
   --border: #262626;
   --accent: #5b9cff;
+  --accent-hover: #82b4ff;
   --accent-soft: #0f1d33;
   --gold: #f5c451;
   --gold-soft: #2b2208;
@@ -16,7 +19,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-color: #333 var(--bg); }
 html, body { overflow-x: clip; }
 
 body {
@@ -29,11 +32,16 @@ body {
 }
 
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Focus bàn phím: một kiểu duy nhất, đủ tương phản trên nền đen */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+:focus:not(:focus-visible) { outline: none; }
 
 .container { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
 
-h1, h2, h3 { line-height: 1.25; }
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
 
 /* "Chương" của trang – mỗi section là một chương trong cuốn sách */
 .chapter { padding: 2.5rem 0 1rem; }
@@ -58,6 +66,7 @@ h1, h2, h3 { line-height: 1.25; }
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.35rem;
   margin: 2rem 0 1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .card {
@@ -66,12 +75,14 @@ h1, h2, h3 { line-height: 1.25; }
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
   margin-bottom: 0.9rem;
-  transition: border-color 0.15s, transform 0.15s;
 }
-.card:hover { border-color: var(--accent); transform: translateY(-1px); }
+/* Mục được đánh dấu nổi bật: viền đầy đủ tông màu nhấn, không dùng sọc một bên */
+.card.featured { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.1rem 0.6rem;
@@ -92,7 +103,8 @@ h1, h2, h3 { line-height: 1.25; }
 .chip {
   font: inherit;
   font-size: 0.85rem;
-  padding: 0.3rem 0.9rem;
+  min-height: 36px;
+  padding: 0 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: transparent;
@@ -100,13 +112,15 @@ h1, h2, h3 { line-height: 1.25; }
   cursor: pointer;
 }
 .chip:hover { border-color: var(--accent); }
-.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
 
 .link-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.15rem 0.65rem;
+  padding: 0 0.7rem;
   border: 1px solid var(--border);
   border-radius: 6px;
   color: var(--text);
@@ -114,5 +128,10 @@ h1, h2, h3 { line-height: 1.25; }
   margin-top: 0.5rem;
 }
 .link-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* Thiết bị cảm ứng: vùng bấm tối thiểu 44px */
+@media (pointer: coarse) {
+  .link-btn, .chip { min-height: 44px; }
+}
 
 .empty { color: var(--muted); font-style: italic; }

@@ -1,10 +1,9 @@
 ---
-import FilterChips from './FilterChips.astro';
+import AwardIcon from './AwardIcon.astro';
 import { achievements } from '../data/achievements';
 import { achievementsByYear, achievementYearId, achievementId } from '../lib/content';
 
-const categories = [...new Set(achievements.map((a) => a.category))];
-const rankIcon = (rank: string) => (/champion|best|first|1st|gold/i.test(rank) ? '🏆' : '🏅');
+const isTopRank = (rank: string) => /champion|best|first|1st|gold/i.test(rank);
 
 const formatDate = (date: string) => {
   const [y, m] = date.split('-');
@@ -13,23 +12,27 @@ const formatDate = (date: string) => {
 };
 ---
 
-<section id="achievements" class="chapter" data-filter-scope>
+<section id="achievements" class="chapter">
   <h2 class="chapter-title">Achievements</h2>
-  <p class="chapter-subtitle">Awards, competitions, scholarships and certifications.</p>
+  <p class="chapter-subtitle">Awards, competitions and scholarships.</p>
 
   {
     achievements.length === 0 ? (
       <p class="empty">No achievements yet.</p>
     ) : (
       <>
-        <FilterChips options={categories} />
         {achievementsByYear.map(([year, items]) => (
-          <div data-filter-group id={achievementYearId(year)} class="anchor">
+          <div id={achievementYearId(year)} class="anchor">
             <h3 class="year-heading">{year}</h3>
             {items.map((a) => (
-              <article id={achievementId(a.title, a.date)} class="card anchor" data-filter-item={a.category}>
+              <article id={achievementId(a.title, a.date)} class="card anchor">
                 <div class="badges">
-                  {a.rank && <span class="badge badge-award">{rankIcon(a.rank)} {a.rank}</span>}
+                  {a.rank && (
+                    <span class="badge badge-award">
+                      <AwardIcon kind={isTopRank(a.rank) ? 'trophy' : 'medal'} />
+                      {a.rank}
+                    </span>
+                  )}
                   <span class="badge">{a.category}</span>
                 </div>
                 <h4 class="title">
@@ -57,5 +60,5 @@ const formatDate = (date: string) => {
   .title a { color: var(--text); }
   .title a:hover { color: var(--accent); }
   .meta { margin: 0.2rem 0 0; }
-  .desc { margin: 0.5rem 0 0; font-size: 0.95rem; }
+  .desc { margin: 0.5rem 0 0; font-size: 0.95rem; max-width: 65ch; }
 </style>
