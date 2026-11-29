@@ -1,7 +1,7 @@
 ---
 import FilterChips from './FilterChips.astro';
 import { achievements } from '../data/achievements';
-import { achievementsByYear, achievementYearId } from '../lib/content';
+import { achievementsByYear, achievementYearId, achievementId } from '../lib/content';
 
 const categories = [...new Set(achievements.map((a) => a.category))];
 const rankIcon = (rank: string) => (/champion|best|first|1st|gold/i.test(rank) ? '🏆' : '🏅');
@@ -27,7 +27,7 @@ const formatDate = (date: string) => {
           <div data-filter-group id={achievementYearId(year)} class="anchor">
             <h3 class="year-heading">{year}</h3>
             {items.map((a) => (
-              <article class="card" data-filter-item={a.category}>
+              <article id={achievementId(a.title, a.date)} class="card anchor" data-filter-item={a.category}>
                 <div class="badges">
                   {a.rank && <span class="badge badge-award">{rankIcon(a.rank)} {a.rank}</span>}
                   <span class="badge">{a.category}</span>

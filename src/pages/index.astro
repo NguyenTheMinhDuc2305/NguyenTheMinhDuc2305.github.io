@@ -4,77 +4,133 @@ import ExperienceSection from '../components/ExperienceSection.astro';
 import AchievementsSection from '../components/AchievementsSection.astro';
 import PublicationsSection from '../components/PublicationsSection.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
+import ContactActions from '../components/ContactActions.astro';
 import { profile } from '../data/profile';
-import { toc, sortedWork, sortedResearch } from '../lib/content';
+import { toc, chapters, sortedWork, sortedResearch } from '../lib/content';
 ---
 
 <BaseLayout toc={toc}>
   <section id="about" class="chapter hero">
     <h1>{profile.name}</h1>
     <p class="role">{profile.role}</p>
+
+    <ul class="proof" aria-label="Highlights">
+      {
+        profile.highlights.map((h) => (
+          <li>
+            <a href={h.href} class:list={{ award: h.award }}>
+              <span class="proof-title">{h.title}</span>
+              <span class="proof-detail">
+                {h.detail.split(' · ').map((part, i, parts) => (
+                  <span class="nowrap">{part}{i < parts.length - 1 && ' ·'}</span>
+                ))}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
     <div class="bio">
       {profile.bio.map((paragraph) => <p>{paragraph}</p>)}
     </div>
-    <div class="interests">
-      <span class="interests-label">Research interests</span>
-      <ul>
-        {profile.interests.map((topic) => <li>{topic}</li>)}
-      </ul>
-    </div>
-    <div class="contact">
-      <a class="link-btn" href={`mailto:${profile.email}`}>Email</a>
-      <a class="link-btn" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
-      {profile.links.linkedin && <a class="link-btn" href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
-      {profile.links.scholar && <a class="link-btn" href={profile.links.scholar} target="_blank" rel="noopener">Google Scholar</a>}
-    </div>
+
+    <p class="interests">
+      <span class="interests-lead">Research interests</span>
+      {profile.interests.map((topic, i) => (
+        <span class="nowrap">{topic}{i < profile.interests.length - 1 && ' ·'}</span>
+      ))}
+    </p>
+
+    <ContactActions />
   </section>
 
-  <ExperienceSection
-    id="work"
-    title="Work Experience"
-    subtitle="Industry roles and engineering work."
-    items={sortedWork}
-  />
-  <ExperienceSection
-    id="research"
-    title="Research Experience"
-    subtitle="Research positions, labs and collaborations."
-    items={sortedResearch}
-  />
-  <AchievementsSection />
-  <PublicationsSection />
-  <ProjectsSection />
+  {
+    chapters.work && (
+      <ExperienceSection
+        id="work"
+        title="Work Experience"
+        subtitle="Industry roles and engineering work."
+        items={sortedWork}
+      />
+    )
+  }
+  {
+    chapters.research && (
+      <ExperienceSection
+        id="research"
+        title="Research Experience"
+        subtitle="Research positions, labs and collaborations."
+        items={sortedResearch}
+      />
+    )
+  }
+  {chapters.achievements && <AchievementsSection />}
+  {chapters.publications && <PublicationsSection />}
+  {chapters.projects && <ProjectsSection />}
+
+  <section class="chapter closing" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="chapter-title">Get in touch</h2>
+    <p class="chapter-subtitle">Email is the fastest way to reach me.</p>
+    <ContactActions />
+  </section>
 </BaseLayout>
 
 <style>
   .hero { padding-top: 3rem; }
-  .hero h1 { font-size: 2.4rem; margin: 0; }
-  .role { font-size: 1.15rem; color: var(--accent); font-weight: 600; margin: 0.25rem 0 0; }
-  .bio { color: var(--muted); max-width: 62ch; margin: 1rem 0 1.5rem; }
+  .hero h1 { font-size: 2.6rem; letter-spacing: -0.02em; margin: 0; }
+  .role { font-size: 1.15rem; color: var(--accent); font-weight: 600; margin: 0.35rem 0 0; }
+
+  /* Dải bằng chứng: 4 mục ngăn bằng đường kẻ mảnh, kiểu "dek" tạp chí */
+  .proof {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 2rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .proof li { border-left: 1px solid var(--border); padding-left: 1rem; }
+  .proof li:first-child { border-left: none; padding-left: 0; }
+  .proof a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    height: 100%;
+    min-height: 44px;
+    padding: 1rem 1rem 1rem 0;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .proof-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+  .proof-detail { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+  .proof a.award .proof-title { color: var(--gold); }
+  .proof a:hover .proof-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+  .bio { color: var(--muted); max-width: 65ch; margin: 1.75rem 0 0; }
   .bio p { margin: 0; }
   .bio p + p { margin-top: 0.75rem; }
-  .interests { margin: 0 0 1.25rem; }
-  .interests-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .interests ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
-  .interests li {
-    padding: 0.3rem 0.85rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--bg-soft);
-    font-size: 0.88rem;
-    font-weight: 500;
+
+  .interests { max-width: 65ch; margin: 1rem 0 1.75rem; color: var(--text); font-size: 0.95rem; line-height: 1.7; }
+  .interests-lead { color: var(--muted); margin-right: 0.5rem; }
+  .interests-lead::after { content: ':'; }
+
+  .nowrap { white-space: nowrap; }
+  .proof-detail .nowrap + .nowrap::before,
+  .interests .nowrap + .nowrap::before { content: ' '; white-space: normal; }
+
+  .closing { padding-bottom: 3rem; }
+
+  @media (max-width: 760px) {
+    .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proof li { border-left: none; padding-left: 0; }
+    .proof li:nth-child(even) { border-left: 1px solid var(--border); padding-left: 1rem; }
+    .proof li:nth-child(n + 3) { border-top: 1px solid var(--border); }
   }
   @media (max-width: 600px) {
     .hero { padding-top: 2rem; }
-    .hero h1 { font-size: 1.9rem; }
+    .hero h1 { font-size: 2rem; }
     .role { font-size: 1.05rem; }
   }
 </style>

@@ -1,11 +1,14 @@
 // Danh sách dự án. Hiển thị theo đúng thứ tự trong mảng (đặt dự án nổi bật nhất lên đầu).
 // Hình minh hoạ (tuỳ chọn): đặt file vào src/assets/projects/ rồi import như publications.ts.
 //
-// TODO: các mục bên dưới là DỮ LIỆU MẪU – thay bằng dự án thật trước khi push.
+// Mục có `draft: true` KHÔNG được hiển thị; chương Projects tự ẩn khi không còn mục nào.
+// TODO: các mục bên dưới là DỮ LIỆU MẪU.
 
 import type { ImageMetadata } from 'astro';
 
 export interface Project {
+  /** Bản nháp – không hiển thị trên trang */
+  draft?: boolean;
   name: string;
   description: string;
   /** Năm hoặc khoảng thời gian, ví dụ '2025' hoặc '2024 – 2025' */
@@ -25,6 +28,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    draft: true,
     name: 'Project One (placeholder)',
     description:
       'Placeholder – mô tả ngắn 1–2 câu: dự án giải quyết vấn đề gì, dùng phương pháp gì, kết quả nổi bật.',
@@ -35,6 +39,7 @@ export const projects: Project[] = [
     highlight: true,
   },
   {
+    draft: true,
     name: 'Project Two (placeholder)',
     description: 'Placeholder – mô tả ngắn về dự án thứ hai.',
     period: '2024',

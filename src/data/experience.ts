@@ -1,9 +1,13 @@
 // Kinh nghiệm làm việc & nghiên cứu. Trang tự sắp xếp theo thời gian bắt đầu (mới nhất trước)
 // và tự tính thời lượng (vd "1 yr 3 mos"). Bỏ trống `end` = đang làm (Present).
 //
-// TODO: các mục bên dưới là DỮ LIỆU MẪU – thay bằng thông tin thật trước khi push.
+// Mục có `draft: true` KHÔNG được hiển thị (kể cả trong mục lục). Chương không còn mục nào
+// sẽ tự ẩn. Khi điền thông tin thật, xoá dòng `draft: true`.
+// TODO: các mục bên dưới là DỮ LIỆU MẪU.
 
 export interface Experience {
+  /** Bản nháp – không hiển thị trên trang */
+  draft?: boolean;
   role: string;
   org: string;
   /** Tên ngắn hiển thị trong mục lục bên trái (mặc định = org) */
@@ -23,6 +27,7 @@ export interface Experience {
 
 export const workExperience: Experience[] = [
   {
+    draft: true,
     role: 'AI Engineer',
     org: 'Company Name (placeholder)',
     short: 'Company A',
@@ -38,6 +43,7 @@ export const workExperience: Experience[] = [
     tags: ['PyTorch', 'Computer Vision', 'VLM'],
   },
   {
+    draft: true,
     role: 'AI Engineer Intern',
     org: 'Another Company (placeholder)',
     short: 'Company B',
@@ -52,6 +58,7 @@ export const workExperience: Experience[] = [
 
 export const researchExperience: Experience[] = [
   {
+    draft: true,
     role: 'Research Assistant',
     org: 'Research Lab Name (placeholder)',
     short: 'Lab A',

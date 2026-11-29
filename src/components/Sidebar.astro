@@ -52,6 +52,13 @@ const initials = profile.name
     </ol>
   </nav>
 
+  <a class="bar-mail" href={`mailto:${profile.email}`} aria-label={`Email ${profile.name}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path>
+    </svg>
+  </a>
+
   <div class="contact">
     <a href={`mailto:${profile.email}`}>Email</a>
     <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
@@ -126,6 +133,18 @@ const initials = profile.name
   );
   window.addEventListener('resize', setActive);
   setActive();
+
+  // Mobile: làm mờ mép thanh mục lục khi còn mục bị khuất, để báo hiệu có thể vuốt ngang.
+  const tocNav = document.querySelector<HTMLElement>('.toc');
+  const updateFade = () => {
+    if (!tocNav) return;
+    const max = tocNav.scrollWidth - tocNav.clientWidth;
+    tocNav.classList.toggle('fade-start', max > 2 && tocNav.scrollLeft > 2);
+    tocNav.classList.toggle('fade-end', max > 2 && tocNav.scrollLeft < max - 2);
+  };
+  tocNav?.addEventListener('scroll', updateFade, { passive: true });
+  window.addEventListener('resize', updateFade);
+  updateFade();
 </script>
 
 <style>
@@ -183,6 +202,7 @@ const initials = profile.name
   .toc-l2 { padding: 0.22rem 0.85rem; font-size: 0.88rem; border-radius: 0 6px 6px 0 !important; margin-left: -1px; border-left: 2px solid transparent; }
   .toc-l2.active { color: var(--accent); border-left-color: var(--accent); }
 
+  .bar-mail { display: none; }
   .contact { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.88rem; }
 
   /* Mobile: mục lục thành thanh ngang dính trên cùng */
@@ -205,6 +225,23 @@ const initials = profile.name
     .identity .avatar { width: 34px; height: 34px; font-size: 0.85rem; }
     .identity .name { display: none; }
     .toc { margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .toc.fade-end { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+    .toc.fade-start { mask-image: linear-gradient(to right, transparent, #000 2.5rem); }
+    .toc.fade-start.fade-end {
+      mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    }
+    .bar-mail {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-left: 0.25rem;
+      border-radius: 8px;
+      color: var(--accent);
+    }
+    .bar-mail:hover { background: var(--bg-soft); }
+    .bar-mail svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .toc::-webkit-scrollbar { display: none; }
     .toc > ol { display: flex; gap: 0.25rem; }
     .toc > ol > li + li { margin-top: 0; }
