@@ -54,7 +54,8 @@ export interface TocItem {
 
 /** Các chương theo thứ tự cố định; chương không có nội dung thì bị bỏ khỏi trang và mục lục. */
 export const chapters = {
-  work: sortedWork.length > 0,
+  // Luôn hiện; khi chưa có mục nào (hoặc toàn bản nháp) thì hiển thị "Coming soon."
+  work: true,
   research: sortedResearch.length > 0,
   achievements: achievements.length > 0,
   publications: sortedPublications.length > 0,

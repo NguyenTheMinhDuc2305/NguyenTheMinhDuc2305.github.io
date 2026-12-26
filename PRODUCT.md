@@ -67,7 +67,7 @@ Contact: email `nguyentheminhduc23052002@gmail.com`, GitHub `NguyenTheMinhDuc230
 
 ## Product Principles
 
-1. **Proof first.** Shipped products and top-venue papers are the headline; surface them where a scanning visitor sees them, not buried at the bottom.
+1. **Proof first.** Shipped products and top-venue papers are the headline; make them easy to find through the table of contents. (The user removed the hero highlights strip; do not reintroduce it unasked.)
 2. **Every claim links to evidence.** Papers link to PDF/arXiv/DOI/code; awards and projects link to their source when available.
 3. **Two audiences, one page.** Academic and industry readers must both find what they need without a separate path; neither is treated as secondary.
 4. **Fast to grasp, easy to contact.** Clear structure and an always-reachable email beat decoration.
