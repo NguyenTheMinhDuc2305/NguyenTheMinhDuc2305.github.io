@@ -105,9 +105,9 @@ export const achievements: Achievement[] = [
       'Hanoi University of Science and Technology Scholarship for top 4 students with highest GPA.',
   },
   {
-    title: 'Top 7 – BKAI Hackathon 2024 (Track OCR)',
+    title: 'Top 7 – BKAI Hackathon 2023 (Track OCR)',
     issuer: 'BKAI – Hanoi University of Science and Technology',
-    date: '2024',
+    date: '2023',
     category: 'Competition',
     rank: 'Top 7',
   },
