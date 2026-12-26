@@ -61,11 +61,11 @@ Publications (with method figures in `src/assets/publications/`):
 
 Achievements: Runner-up Zalo AI Challenge 2026, DataMate track (solo, team DUCNTM; source: Znews, challenge.zalo.ai); Best Paper Award PRICAI 2025; Champion FPT AI Open Hackathon 2025 (team AI4LIFE-ViMed-AI, medical imaging diagnostic model; organised by FPT and NVIDIA; source: FPT Cloud on Facebook); Top 7 BKAI Hackathon 2023 (Track OCR); HUST scholarship for top 4 students with highest GPA (2022, 2023); Most Favourite Team FTU Economy Hackathon 2021.
 
-Work experience: Research Assistant at AI4LIFE (HUST), Oct 2024 – Apr 2025; intern at Mascom, Mar 2024 – Sep 2024, built a fraud detection system for ID card images.
+Work experience: AI Engineer at Educa, Apr 2025 – present; Research Assistant at AI4LIFE (HUST), Oct 2024 – Apr 2025; intern at Mascom, Mar 2024 – Sep 2024, built a fraud detection system for ID card images.
 
 Contact: email `nguyentheminhduc23052002@gmail.com`, GitHub `NguyenTheMinhDuc2305`, LinkedIn (URL to be provided).
 
-**Absent – must not be fabricated:** profile photo, CV PDF, Google Scholar profile, work entries beyond Mascom and AI4LIFE, research experience entries, real project entries, metrics or claims about shipped products until the user supplies them.
+**Absent – must not be fabricated:** profile photo, CV PDF, Google Scholar profile, work entries beyond Mascom, AI4LIFE and Educa, research experience entries, real project entries, metrics or claims about shipped products until the user supplies them.
 
 ## Product Principles
 

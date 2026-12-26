@@ -27,6 +27,11 @@ export interface Experience {
 
 export const workExperience: Experience[] = [
   {
+    role: 'AI Engineer',
+    org: 'Educa',
+    start: '2025-04',
+  },
+  {
     role: 'Research Assistant',
     org: 'AI4LIFE',
     orgUrl: 'https://ai4life.hust.edu.vn/',
