@@ -1,6 +1,9 @@
 // Danh sách thành tích. Thêm một object mới vào mảng là trang tự cập nhật.
 // Thứ tự không quan trọng – trang sẽ tự sắp xếp theo ngày (mới nhất trước).
 
+import type { ImageMetadata } from 'astro';
+import zaloDatamate from '../assets/achievements/zalo-ai-2026-datamate.png';
+
 export type AchievementCategory = 'Award' | 'Competition' | 'Scholarship' | 'Certification';
 
 export interface Achievement {
@@ -13,9 +16,26 @@ export interface Achievement {
   rank?: string;
   description?: string;
   link?: string;
+  /** Ảnh minh chứng, bấm để phóng to */
+  image?: { src: ImageMetadata; alt: string; caption?: string };
 }
 
 export const achievements: Achievement[] = [
+  {
+    title: 'Runner-up – Zalo AI Challenge 2026 (DataMate)',
+    issuer: 'Zalo',
+    date: '2026',
+    category: 'Competition',
+    rank: 'Runner-up',
+    description:
+      'Second place in the DataMate track, competing solo as team DUCNTM. The task: build an AI agent that answers everyday Vietnamese questions over messy, real-world spreadsheets. The challenge drew more than 2,300 teams across its two tracks.',
+    link: 'https://znews.vn/zalo-ai-summit-2026-viec-don-gian-de-ai-giai-quyet-theo-cach-don-gian-post1703000.html',
+    image: {
+      src: zaloDatamate,
+      alt: 'Zalo AI Challenge 2026 DataMate results: Fuho in first place, DUCNTM (Nguyễn Thế Minh Đức) in second place',
+      caption: 'Official DataMate results on challenge.zalo.ai.',
+    },
+  },
   {
     title: 'Best Paper Award – PRICAI 2025',
     issuer: 'Pacific Rim International Conference on Artificial Intelligence (PRICAI 2025)',
