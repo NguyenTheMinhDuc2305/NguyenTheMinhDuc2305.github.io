@@ -2,6 +2,7 @@
 // Thứ tự không quan trọng – trang sẽ tự sắp xếp theo ngày (mới nhất trước).
 
 import type { ImageMetadata } from 'astro';
+import zaloCeremony from '../assets/achievements/zalo-ai-2026-ceremony.jpg';
 import zaloDatamate from '../assets/achievements/zalo-ai-2026-datamate.png';
 
 export type AchievementCategory = 'Award' | 'Competition' | 'Scholarship' | 'Certification';
@@ -15,9 +16,10 @@ export interface Achievement {
   /** Thứ hạng / danh hiệu, hiển thị dạng badge vàng, ví dụ 'Champion', 'Top 7' */
   rank?: string;
   description?: string;
-  link?: string;
-  /** Ảnh minh chứng, bấm để phóng to */
-  image?: { src: ImageMetadata; alt: string; caption?: string };
+  /** Link hiển thị ở cuối thẻ, ví dụ { label: 'Read the article on Znews', href: '…' } */
+  link?: { label: string; href: string };
+  /** Ảnh minh chứng, bấm để phóng to. Ảnh đầu tiên hiển thị lớn nhất. */
+  images?: { src: ImageMetadata; alt: string; caption?: string }[];
 }
 
 export const achievements: Achievement[] = [
@@ -29,12 +31,22 @@ export const achievements: Achievement[] = [
     rank: 'Runner-up',
     description:
       'Second place in the DataMate track, competing solo as team DUCNTM. The task: build an AI agent that answers everyday Vietnamese questions over messy, real-world spreadsheets. The challenge drew more than 2,300 teams across its two tracks.',
-    link: 'https://znews.vn/zalo-ai-summit-2026-viec-don-gian-de-ai-giai-quyet-theo-cach-don-gian-post1703000.html',
-    image: {
-      src: zaloDatamate,
-      alt: 'Zalo AI Challenge 2026 DataMate results: Fuho in first place, DUCNTM (Nguyễn Thế Minh Đức) in second place',
-      caption: 'Official DataMate results on challenge.zalo.ai.',
+    link: {
+      label: 'Read the article on Znews (Vietnamese)',
+      href: 'https://znews.vn/zalo-ai-summit-2026-viec-don-gian-de-ai-giai-quyet-theo-cach-don-gian-post1703000.html',
     },
+    images: [
+      {
+        src: zaloCeremony,
+        alt: 'Nguyen The Minh Duc on stage with the trophy and the Runner-up prize board at Zalo AI Challenge 2026',
+        caption: 'Award ceremony at Zalo AI Summit 2026. Photo: Zalo Careers.',
+      },
+      {
+        src: zaloDatamate,
+        alt: 'Zalo AI Challenge 2026 DataMate results: Fuho in first place, DUCNTM (Nguyễn Thế Minh Đức) in second place',
+        caption: 'Official DataMate results on challenge.zalo.ai.',
+      },
+    ],
   },
   {
     title: 'Best Paper Award – PRICAI 2025',
@@ -44,7 +56,7 @@ export const achievements: Achievement[] = [
     rank: 'Best Paper',
     description:
       'For the paper "MMAP: A Multi-Magnification and Prototype-Aware Architecture for Predicting Spatial Gene Expression".',
-    link: 'https://doi.org/10.1007/978-981-95-7084-3_24',
+    link: { label: 'Read the paper', href: 'https://doi.org/10.1007/978-981-95-7084-3_24' },
   },
   {
     title: 'Champion – FPT AI Hackathon 2025',
