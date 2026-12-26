@@ -41,7 +41,7 @@ He is both an engineer who **builds real, working AI products** and a researcher
 - **Language: English only.**
 - Chapter order (confirmed by the user): About → Work Experience → Research Experience → Achievements → Publications → Projects.
 - Research interests: Computer Vision, Vision-Language Models, World Models, Reinforcement Learning, Test-Time Adaptation, Medical AI.
-- Undecided / not yet provided: real Work Experience, Research Experience and Projects content (currently placeholders in `src/data/experience.ts` and `src/data/projects.ts`).
+- Undecided / not yet provided: further Work Experience entries, Research Experience and Projects content (currently placeholders in `src/data/experience.ts` and `src/data/projects.ts`).
 
 ## Brand Commitments
 
@@ -61,9 +61,11 @@ Publications (with method figures in `src/assets/publications/`):
 
 Achievements: Runner-up Zalo AI Challenge 2026, DataMate track (solo, team DUCNTM; source: Znews, challenge.zalo.ai); Best Paper Award PRICAI 2025; Champion FPT AI Open Hackathon 2025 (team AI4LIFE-ViMed-AI, medical imaging diagnostic model; organised by FPT and NVIDIA; source: FPT Cloud on Facebook); Top 7 BKAI Hackathon 2023 (Track OCR); HUST scholarship for top 4 students with highest GPA (2022, 2023); Most Favourite Team FTU Economy Hackathon 2021.
 
+Work experience: intern at Mascom, Mar 2024 – Sep 2024, built a fraud detection system for ID card images.
+
 Contact: email `nguyentheminhduc23052002@gmail.com`, GitHub `NguyenTheMinhDuc2305`, LinkedIn (URL to be provided).
 
-**Absent – must not be fabricated:** profile photo, CV PDF, Google Scholar profile, real work/research experience entries, real project entries, metrics or claims about shipped products until the user supplies them.
+**Absent – must not be fabricated:** profile photo, CV PDF, Google Scholar profile, work entries beyond Mascom, research experience entries, real project entries, metrics or claims about shipped products until the user supplies them.
 
 ## Product Principles
 
