@@ -2,6 +2,7 @@
 // Thứ tự không quan trọng – trang sẽ tự sắp xếp theo ngày (mới nhất trước).
 
 import type { ImageMetadata } from 'astro';
+import fptHackathon from '../assets/achievements/fpt-ai-open-hackathon-2025.jpg';
 import zaloCeremony from '../assets/achievements/zalo-ai-2026-ceremony.jpg';
 import zaloDatamate from '../assets/achievements/zalo-ai-2026-datamate.png';
 
@@ -59,11 +60,24 @@ export const achievements: Achievement[] = [
     link: { label: 'Read the paper', href: 'https://doi.org/10.1007/978-981-95-7084-3_24' },
   },
   {
-    title: 'Champion – FPT AI Hackathon 2025',
-    issuer: 'FPT',
+    title: 'Champion – FPT AI Open Hackathon 2025',
+    issuer: 'FPT & NVIDIA',
     date: '2025',
     category: 'Competition',
     rank: 'Champion',
+    description:
+      'First place with team AI4LIFE-ViMed-AI from Hanoi University of Science and Technology, for a medical imaging diagnostic model. Ten finalist teams presented at Demo Day after 72 hours of building.',
+    images: [
+      {
+        src: fptHackathon,
+        alt: 'Team AI4LIFE-ViMed-AI on stage holding the Champion board at FPT AI Open Hackathon 2025',
+        caption: 'Award ceremony at FPT AI Open Hackathon 2025. Photo: FPT Cloud.',
+      },
+    ],
+    link: {
+      label: 'Read the announcement by FPT Cloud (Facebook)',
+      href: 'https://www.facebook.com/fptsmartcloud/posts/1154965989983047/',
+    },
   },
   {
     title: 'Most Favourite Team – FTU Economy Hackathon',
